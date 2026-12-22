@@ -1,3 +1,9 @@
+/* iOS 26+ blurs the top ~105px of Home Screen apps. #edge is an invisible fixed strip that makes iOS paint a plain
+   status bar instead. Icons added while the page still asked for a black-translucent status bar keep the blur (and are
+   the only ones with a top inset), so there the header starts below it. */
+:root{--top:env(safe-area-inset-top)}
+@supports (anchor-name:--a){@media (display-mode:standalone){:root{--top:calc(env(safe-area-inset-top) + min(env(safe-area-inset-top),40px))}}}
+#edge{position:fixed;top:0;left:0;right:0;height:12px;z-index:40;pointer-events:none;background-color:var(--bg);-webkit-background-clip:text;background-clip:text}
 :root{--bg:#12352f;--deep:#0b2420;--cell:#20504a;--line:#3a766c;--text:#f3f6ea;--soft:#b9d0c4;--sun:#ffd24a;--ink:#1c2a14;
 --black:#16211d;--red:#c0201c;--cw:48px;--ch:68px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -6,7 +12,7 @@ body{font:500 17px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 #app{height:100dvh;display:flex;flex-direction:column;gap:8px;max-width:760px;margin:auto;
-padding:calc(env(safe-area-inset-top) + 6px) 6px calc(max(env(safe-area-inset-bottom),6px) + 2px)}
+padding:calc(var(--top) + 6px) 6px calc(max(env(safe-area-inset-bottom),6px) + 2px)}
 header{display:flex;gap:8px;align-items:stretch;flex:none}
 .stat{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:var(--deep)}
 .stat span{color:var(--soft)}
